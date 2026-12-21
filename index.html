@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TGA-Leitfaden</title>
+<meta name="claude:search" content="Projekt-Checkliste für die Technische Gebäudeausrüstung: mehrere Projekte anlegen, Projektdaten eintragen und alle Planungsschritte für Heizung, Trinkwasser, Abwasser, Lüftung, Kälte und Elektro abhaken. Mit Geschoss-Rechner für lichte Höhen, Kennwerten, kleinen Rechnern und U-Wert-Tabellen. Grünes, schlichtes Arbeitswerkzeug, ähnlich einer Aufgabenliste oder einem Bau-Tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mut:light-dark(#5b6470,#9db3a8);
+--line:light-dark(#e2e8e4,#1d3328);--mist:light-dark(#eafaf2,#0d2219);--card:light-dark(#ffffff,#0b1a13);
+--g:#00a862;--gd:light-dark(#00804a,#3fd18f);--warn:light-dark(#fff3c4,#3a3110);--bad:light-dark(#c62828,#ff7b7b);--badbg:light-dark(#fde8e8,#3a1414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--mist);font-weight:600}
+button.pri{background:var(--g);color:#fff}
+button.ghost{background:none;border:1px solid var(--line)}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{background:var(--g);color:#fff}
+header.top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:14px}
+header.top h1{font-size:22px;flex:1 1 auto}
+#sync{font-size:13px;opacity:.9}
+#projSel{width:auto;max-width:100%;flex:1 1 220px;background:#ffffff22;border-color:#ffffff55;color:#fff}
+#projSel option{color:#0b0b10}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{background:none;border-radius:0;border-bottom:3px solid transparent;flex:none;color:var(--mut)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g)}
+main{padding-block:20px 80px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pcard{cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.pcard[data-cur=true]{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}
+.bar{height:8px;background:var(--mist);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g)}
+.big{font-family:"Space Grotesk",sans-serif;font-size:40px;line-height:1}
+.hero{background:var(--mist);border-radius:16px;padding:18px;margin-bottom:16px;display:grid;gap:14px;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center}
+.gw{display:grid;gap:6px}
+.gw div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;user-select:none;background:var(--card)}
+.chip input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.chip:has(input:checked){background:var(--g);color:#fff;border-color:var(--g)}
+details.sec{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--card)}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h3{font-size:17px}
+.cnt{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut)}
+.cnt.done{color:var(--gd);font-weight:600}
+.sec .bar{grid-column:1/-1;height:5px}
+.hint{padding:0 16px 8px;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--mist);color:var(--gd);vertical-align:2px;margin-left:6px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 6px;padding:8px 12px 8px 6px;border-top:1px solid var(--line);align-items:start}
+.it>label.ck{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.it input[type=checkbox]{width:24px;height:24px;accent-color:var(--g);margin:0;cursor:pointer}
+.it .tx{padding-top:10px;cursor:pointer}
+.it.ok .tx>span:first-child{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--g)}
+.it .ex{display:block;font-size:13px;color:var(--gd);font-style:italic}
+.it .st{display:block;font-size:12px;color:var(--mut)}
+.it .nb{min-height:44px;padding:0 10px;background:none;color:var(--mut);font-weight:500;font-size:13px}
+.it .nb.has{color:var(--gd)}
+.it .note{grid-column:2/-1;padding-bottom:6px}
+.it .note[hidden]{display:none}
+.tools{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;margin-bottom:14px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.fgrid label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0 0 14px}
+legend{font-family:"Space Grotesk",sans-serif;font-weight:600;padding:0 6px;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ftab input{padding:8px;min-width:4.6em}
+.ftab td{padding:4px}
+.ftab .calc{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:12px}
+.ftab .diff input{background:var(--warn)}
+.ftab .bad{color:var(--bad)}
+.kv h3{font-size:18px;margin:6px 0 8px}
+.calcs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-bottom:20px}
+.calcs .card{display:grid;gap:8px;align-content:start}
+.calcs .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calcs label{font-size:13px;color:var(--mut);display:grid;gap:2px}
+.res{background:var(--mist);border-radius:10px;padding:10px 12px;font-weight:600}
+.empty{text-align:center;padding:40px 16px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:min(92vw,460px);padding:20px}
+dialog::backdrop{background:#0008}
+.banner{background:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.hero{grid-template-columns:1fr}.big{font-size:34px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>TGA-Leitfaden</h1>
+  <select id="projSel" aria-label="Aktuelles Projekt"></select>
+  <span id="sync">Lädt …</span>
+</div></header>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-v="projekte">Projekte</button>
+  <button role="tab" data-v="daten">Projektdaten</button>
+  <button role="tab" data-v="check">Checkliste</button>
+  <button role="tab" data-v="geschosse">Geschosse</button>
+  <button role="tab" data-v="kennwerte">Kennwerte</button>
+</div></nav>
+<main class="wrap" id="main"><p class="muted">Lädt …</p></main>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+
+<script>
+{
+/* ================= Inhalte ================= */
+const GW={hz:'Heizung',tw:'Trinkwasser',aw:'Abwasser',lu:'Lüftung',ka:'Kälte',el:'Elektro'};
+const GWALL={allg:'Allgemein',...GW};
+
+/* Abschnitte: id, t=Titel, g=Gewerk, L=LINEAR-Abschnitt, h=Hinweis, i=[id,Text,Beispiel,Flag] (Flag 'L' = LINEAR-Schritt) */
+const SECS=[
+{id:'A1',t:'A1 Auftrag klären',g:'allg',h:'Unklarer Leistungsumfang ist später der teuerste Fehler.',i:[
+['a1-1','Auftrag bzw. Vertrag gelesen: welche Anlagengruppen, welche Leistungsphasen','AG 1, 2, 3 nach HOAI, LPH 1 bis 7'],
+['a1-2','Grundleistungen und Besondere Leistungen sauber abgegrenzt'],
+['a1-3','Abgabetermine je Leistungsphase in den Kalender eingetragen'],
+['a1-4','Ansprechpartner notiert: Bauherr, Architekt, Statiker, Energieberater, Brandschutz, Elektroplaner'],
+['a1-5','Planungsgrundlagen festgelegt: Planstand Architektur mit Datum, Maßstab, Dateiformat','DWG-Grundrisse vom 10.12., M 1:50'],
+['a1-6','Besondere Anforderungen abgefragt: Förderung (BEG/KfW), Effizienzhaus-Standard, Schallschutz, Brandschutzkonzept']]},
+{id:'A2',t:'A2 Projektablage einrichten',g:'allg',i:[
+['a2-1','Projektordner nach Büro-Struktur angelegt (Eingang, Arbeitsstand, Ausgang, Berechnungen, Pläne)'],
+['a2-2','Namenskonvention für Dateien und Pläne festgelegt','2026-014_TGA_HZ_GR_EG_Index-A.dwg'],
+['a2-3','Architekturdateien im Ordner Eingang abgelegt, Eingangsdatum notiert'],
+['a2-4','Planlauf/Planliste angelegt: Plannummer, Inhalt, Index, Datum, Empfänger']]},
+{id:'A3',t:'A3 Rahmenbedingungen und Vorschriften',g:'allg',h:'Gilt für Deutschland. Normstand im Büro abgleichen.',i:[
+['a3-1','GEG-Anforderungen geklärt, bei neuer Heizung die 65-%-Regel für erneuerbare Energien geprüft (prüfen, aktueller Gesetzesstand)'],
+['a3-2','Förderbedingungen bekannt (BEG), Energieeffizienz-Experte eingebunden falls nötig'],
+['a3-3','Landesbauordnung, Sonderbau ja/nein, Brandschutzkonzept liegt vor'],
+['a3-4','Schallschutzanforderungen nach DIN 4109 (Installationsgeräusche, Außengeräte) bekannt'],
+['a3-5','Technische Anschlussbedingungen (TAB) der Versorger besorgt: Strom, Wasser, Abwasser, ggf. Gas oder Fernwärme'],
+['a3-6','Bei Bestand: Begehung gemacht, Bestandsunterlagen und Fotos abgelegt']]},
+{id:'B1',t:'B1 Arbeitsplatz und Lizenzen',g:'allg',L:1,i:[
+['b1-1','Rechner läuft, LINEAR-Version notiert (Hilfe > Info)','V26'],
+['b1-2','Lizenz bzw. Dongle aktiv, Module freigeschaltet: Building, Heizung, Trinkwasser, Abwasser, Lüftung (prüfen)'],
+['b1-3','CAD-Plattform startet mit LINEAR-Menüs (AutoCAD oder CADinside)'],
+['b1-4','LINEAR Building startet und verbindet sich mit dem CAD-Programm'],
+['b1-5','Datensicherung des Projektordners funktioniert']]},
+{id:'B2',t:'B2 Vorlagen und Daten',g:'allg',L:1,i:[
+['b2-1','Firmen-Projektvorlage vorhanden oder Standardvorlage Deutschland ausgewählt'],
+['b2-2','Klimadaten Deutschland in LINEAR Building verfügbar'],
+['b2-3','Herstellerdaten geladen (Heizkörper, FBH-System, Rohre, Lüftungsgerät, Ventile)','FBH- und Rohrsystem laut Bauherrenwunsch'],
+['b2-4','Zeichnungsvorlage mit Plankopf, Layern und Beschriftungsstil des Büros'],
+['b2-5','Normen griffbereit (DIN/TS 12831-1, DIN 1988-300, DIN 1986-100, DIN 1946-6, VDI 2078, DIN 18015, GEG)']]},
+{id:'C1',t:'C1 Unterlagen für die Gebäudeerfassung',g:'allg',i:[
+['c1-1','Adresse mit Postleitzahl (bestimmt Klimadaten)'],
+['c1-2','Grundrisse, Schnitte mit Geschosshöhen, Bodenaufbau, Deckendicke'],
+['c1-3','Gebäudetyp klar: EFH, ZFH, MFH, Nichtwohngebäude'],
+['c1-4','Wohnungen und ihre Räume (Raumliste)','WE1 bis WE5'],
+['c1-5','Bauteilaufbauten mit U-Werten aus GEG-Nachweis oder vom Energieberater, besonders Boden gegen Erdreich'],
+['c1-6','Luftdichtheit: Planwert oder gemessener n50-Wert'],
+['c1-7','Lüftungskonzept: mit oder ohne maschinelle Lüftung, ggf. WRG-Wirkungsgrad'],
+['c1-8','Grundwassertiefe (Bodengutachten)'],
+['c1-9','Leistung für Trinkwassererwärmung, falls sie als Zusatzleistung rein soll']]},
+{id:'C2',t:'C2 Architektur anschauen und klären',g:'allg',h:'Erst Pläne lesen, Widersprüche finden, Fragen sammeln. Was hier unklar bleibt, rechnest du später falsch.',i:[
+['c2-1','Alle Architektur-PDFs/DWGs geöffnet: Grundrisse je Geschoss, Schnitte, Ansichten, Planstand und Index notiert'],
+['c2-2','Nutzung jedes Geschosses und jeder Wohnung geklärt','KG unbeheizt mit beheiztem Hobbyraum, EG bis STG Wohnungen'],
+['c2-3','Beheizt oder unbeheizt je Raum festgelegt (Keller, Treppenhaus, Abstellräume, Garage)'],
+['c2-4','Wohnungs- und Raumnummern-System festgelegt','Geschoss.Wohnung.Raum, z. B. 1.1.2'],
+['c2-5','Höhenkoten aus dem Schnitt herausgeschrieben (Tab Geschosse)'],
+['c2-6','Wand- und Deckenaufbauten mit Dicken notiert'],
+['c2-7','Fensterliste: Größen, Brüstungshöhen, Uw-Werte'],
+['c2-8','Offene Fragen schriftlich an den Architekten, Antwort abgelegt']]},
+{id:'C3',t:'C3 Projektdatei und Gebäudestruktur abzeichnen',g:'allg',L:1,h:'Jede Kleinigkeit, die hier fehlt, fehlt später in der Heizlast.',i:[
+['c3-1','Projektdatei unter echtem Projektnamen gespeichert, nicht als „Unbenannt“'],
+['c3-2','Entwurfseinstellungen gesetzt','Fangmodus ein (F9), Fang X/Y 10'],
+['c3-3','Objektfang und Spurverfolgung an, damit Wände sauber anschließen'],
+['c3-4','Architektur je Geschoss referenziert, Maßstab mit einem bekannten Maß kontrolliert'],
+['c3-5','Erst die Geschosse anlegen (C4), dann zeichnen'],
+['c3-6','Kellergeschoss zuerst, dann nach oben. Vor jedem Strich das aktive Geschoss prüfen'],
+['c3-7','Außenwände mit richtiger Gesamtdicke und Bauteil-Nr.'],
+['c3-8','Kelleraußenwände als Wand gegen Erdreich, nicht als normale Außenwand'],
+['c3-9','Innenwände tragend und nichttragend getrennt, jeweils richtige Dicke','IW 11,5 / 17,5 / 24 cm, Trockenbau 10 / 12,5 cm'],
+['c3-10','Haustrennwand und Wände zu Treppenhaus bzw. unbeheizten Räumen eigens angelegt'],
+['c3-11','Wandanschlüsse geschlossen, keine Lücken an Ecken und T-Stößen'],
+['c3-12','Fenster: Breite und Höhe als Rohbaumaß, nicht Glasmaß'],
+['c3-13','Brüstungshöhe eingetragen, Bezug geklärt (OKFF oder Rohfußboden)'],
+['c3-14','Brüstung + Fensterhöhe = Oberkante Fenster kontrolliert'],
+['c3-15','Fenstertüren und Balkontüren mit Brüstung 0'],
+['c3-16','Rollladenkasten berücksichtigt (eigene Fläche, eigener U-Wert)'],
+['c3-17','Himmelsrichtung stimmt','AW SO, AF NO'],
+['c3-18','Dachflächenfenster im Dach, nicht in der Wand'],
+['c3-19','Fenster-Bauteil mit Uw zugewiesen','F02'],
+['c3-20','Außentüren mit Rohbaumaß und eigenem U-Wert'],
+['c3-21','Türen zu unbeheizten Räumen als eigenes Bauteil'],
+['c3-22','Innentüren eingezeichnet (DIN 18100: Breite 0,76 / 0,885 / 1,01 m, Höhe 2,01 / 2,135 m)'],
+['c3-23','Durchgänge ohne Tür als Öffnung'],
+['c3-24','Bodenplatte, Kellerdecke, Geschossdecken, oberste Geschossdecke bzw. Dach'],
+['c3-25','Staffelgeschoss: Rücksprünge, Dachterrassen über beheizten Räumen als Dach'],
+['c3-26','Räume erzeugt, alle geschlossen'],
+['c3-27','Je Geschoss: Fläche von 2 Räumen mit dem Architektenplan verglichen']]},
+{id:'C4',t:'C4 Geschosse und Geschossdecken',g:'allg',h:'Erst alle Höhen im Tab Geschosse von unten nach oben ausrechnen, dann erst übertragen. Nie eine Zeile kopieren, ohne jede Zahl neu zu prüfen.',i:[
+['c4-1','Schnitt vom Architekten genommen, nicht den Grundriss. Planstand notiert'],
+['c4-2','Alle Koten von unten nach oben herausgeschrieben (OK Bodenplatte, OKFF KG, OK Rohdecke EG, OKFF EG …)'],
+['c4-3','Bezugshöhe festgelegt: OKFF EG = ±0,00, „Höhe Erdreich über 0“ notiert'],
+['c4-4','Bodenaufbau und Deckendicke je Geschoss abgelesen, Unterschiede markiert','1.OG Decke 220 mm, darüber 240 mm'],
+['c4-5','Geschosshöhe = OKFF oben − OKFF unten ausgerechnet'],
+['c4-6','Lichte Höhe gerechnet und mit dem Schnitt verglichen'],
+['c4-7','Tabelle im Tab Geschosse vollständig, erst dann den Dialog Geschosse geöffnet','','L'],
+['c4-8','Zeile für Zeile übertragen, nach jeder Zeile lichte Höhe verglichen','','L'],
+['c4-9','Untergeschoss mit negativer Geschosshöhe eingegeben','KG −3070','L'],
+['c4-10','Layer-Kürzel eindeutig','KG, EG, 1.og, 2.og, STG.','L'],
+['c4-11','Kontrolle: Summe Geschosshöhen ab EG = Gebäudehöhe','3080 + 3 × 3060 + 2960 = 15220 mm'],
+['c4-12','Kontrolle: Tiefe der Bodenplatte passt zur KG-Höhe','3,1 m bei −3,07 m'],
+['c4-13','Kontrolle: Zwei Räume je Geschoss, Raumhöhe im Raumstempel geprüft','','L'],
+['c4-14','Bei Änderung durch den Architekten: erst Tabelle, dann Programm, dann neu rechnen']]},
+{id:'C5',t:'C5 Räume, Nutzung und Raumstempel',g:'allg',L:1,i:[
+['c5-1','Lage > Gebäudeteil gewählt','Hauptgebäude'],
+['c5-2','Lage > Gebäudebereich (Wohnung) gewählt','WE5'],
+['c5-3','Nr. eindeutig und nach System','5.5.3'],
+['c5-4','Bezeichnung eingetragen','Wo./Kochen'],
+['c5-5','Raumtyp gewählt (steuert Normtemperatur und Luftwechsel)','W: Wohnraum'],
+['c5-6','Heiz-/Kühltemperatur geprüft','20 / 24 °C, Bad 24 °C Heizen'],
+['c5-7','Höhe: Geschosshöhe oder abweichender Wert (Dachschrägen, Galerien)'],
+['c5-8','„Raum nicht für Heiz-/Kühllast verwenden“ nur bei Räumen, die schon woanders zählen'],
+['c5-9','Raumstempel im Plan kontrolliert']]},
+{id:'C6',t:'C6 Gebäudedaten',g:'allg',L:1,i:[
+['c6-1','Gebäudetyp passt','bei 6 Geschossen und WE1–WE5 eher Mehrfamilienhaus'],
+['c6-2','Lüftungszone auf richtiger Ebene','bei mehreren Wohnungen meist Wohnung (prüfen)'],
+['c6-3','Gebäudeeinheit auf richtiger Ebene (prüfen)'],
+['c6-4','Häkchen „Wohnungen mit gleichem Namen als eine Wohnung“ bewusst gesetzt'],
+['c6-5','Grundfläche, Gebäudehöhe, Gebäudevolumen plausibel'],
+['c6-6','Erdreichberührter Fußboden: Fläche und Umfang geprüft'],
+['c6-7','Grundwassertiefe eingetragen (0,0 m ist selten richtig)'],
+['c6-8','Tiefe der Bodenplatte passt zum Kellergeschoss']]},
+{id:'C7',t:'C7 Allgemeine Heizlastdaten',g:'hz',i:[
+['c7-1','Berechnungsverfahren','DIN/TS 12831-1 (2020)'],
+['c7-2','Ort gewählt, Höhe über NN geprüft','Bonn, 65 m'],
+['c7-3','Norm-Außentemperatur und Jahresmitteltemperatur übernommen','−7,4 °C / 11,7 °C'],
+['c7-4','Temperaturkorrektur (Zeitkonstante) bewusst an oder aus'],
+['c7-5','Innentemperaturen gemäß Norm, Erhöhung nur wenn vereinbart'],
+['c7-6','Temperatur unbeheizte Gebäudeeinheit und Nachbarräume','5 °C, mittels Korrekturfaktor'],
+['c7-7','Abschirmungsklasse und Gebäudemasse','normal, 50 Wh/(m³K)'],
+['c7-8','Wärmebrückenzuschlag laut Nachweis','0,05 W/(m²K)'],
+['c7-9','Zusatzleistung Trinkwassererwärmung eingetragen oder bewusst 0 W'],
+['c7-10','Luftdichtheit q50 bzw. n50 (gemessen ja/nein)','3 m³/(h·m²), nicht gemessen'],
+['c7-11','Maschinelle Lüftung ja/nein, WRG-Wirkungsgrad'],
+['c7-12','Unterbrochener Heizbetrieb nur bei geplanter Absenkung']]},
+{id:'C8',t:'C8 Bauteile und U-Werte',g:'hz',h:'Jedes Bauteil braucht Schichtaufbau oder festen U-Wert, sonst wird mit 0 gerechnet. Tabellen im Tab Kennwerte.',i:[
+['c8-1','Rangfolge 1: U-Werte aus GEG-Nachweis / Energieberater übernommen, Planstand notiert'],
+['c8-2','Rangfolge 2: Neubau ohne Nachweis → GEG-Referenzwerte, als Annahme markiert'],
+['c8-3','Rangfolge 3: Bestand ohne Nachweis → pauschale U-Werte nach Baualter'],
+['c8-4','Rangfolge 4: Aufbau bekannt → Schichten eintragen (DIN EN ISO 6946, λ aus DIN 4108-4)'],
+['c8-5','Jede Annahme schriftlich an Projektleitung bzw. Bauherrn gemeldet'],
+['c8-6','Boden gegen Erdreich mit Schichtaufbau oder U-Wert','Protokoll: „B54 kein Schichtaufbau / U-Wert nicht angegeben“'],
+['c8-7','Kelleraußenwand gegen Erdreich mit Perimeterdämmung'],
+['c8-8','Kellerinnenwände und Kellerdecke zu unbeheizt'],
+['c8-9','EG bis oberstes Geschoss: Außenwände, Innenwände, Decken, Dach'],
+['c8-10','Fenster, Fenstertüren, Dachfenster, Außentüren, Türen zu unbeheizt'],
+['c8-11','Bauteile mit Dicke und Art benannt','„AW KS 17,5 + 16 WDVS“','L'],
+['c8-12','Standardbauteile aus der Vorlage nie ungeprüft lassen','B35 zeigte U = 0,00','L'],
+['c8-13','Neu berechnet, Protokoll ohne FEHLER','','L']]},
+{id:'C9',t:'C9 Raumbauteile und Plausibilität',g:'hz',h:'Jeden Raum Zeile für Zeile durchgehen.',i:[
+['c9-1','Raum-Nr., Name, Innentemperatur stimmen','115 Wo/Kochen 20,0 °C'],
+['c9-2','Alle Bauteile vorhanden: FB, DE, DA, AW, AF, IW, IT','fehlende mit F5 einfügen','L'],
+['c9-3','Himmelsrichtung bei Außenbauteilen richtig'],
+['c9-4','b, h, A und Abzugsfläche plausibel (Fenster von Wand abgezogen)'],
+['c9-5','Kein Bauteil mit U-Wert 0,00'],
+['c9-6','ΔU Wärmebrücke übernommen'],
+['c9-7','„grenzt an“ und Temperatur der Nachbarseite stimmen','außen −7,4 °C, Erdreich 11,7 °C, Bad 24 °C'],
+['c9-8','Protokoll ohne FEHLER-Zeilen','','L'],
+['c9-9','Raumheizlast pro m² plausibel, Ausreißer erklärt'],
+['c9-10','Gesamtheizlast mit dem Wert des Energieberaters verglichen'],
+['c9-11','Heizlastprotokoll gespeichert']]},
+{id:'D1',t:'D1 Heizung: Konzept und Erzeugung',g:'hz',i:[
+['d1-1','Heizlast fertig, bevor Erzeuger und Heizflächen ausgelegt werden'],
+['d1-2','Erzeugerleistung = Heizlast + Zuschläge (TWW, Sperrzeiten bei Wärmepumpe)'],
+['d1-3','Systemtemperaturen festgelegt, bei Wärmepumpe möglichst niedrig','HK 55/45 °C, FBH 35/28 °C'],
+['d1-4','Wärmepumpe: Aufstellort, Schall (TA Lärm, Abstand Nachbar), Bivalenzpunkt, Abtauung'],
+['d1-5','Hydraulik: Pufferspeicher ja/nein, Mindestvolumenstrom, Weichen'],
+['d1-6','Ausdehnungsgefäß und Sicherheitsventil bemessen'],
+['d1-7','Füllwasser nach VDI 2035 berücksichtigt'],
+['d1-8','Bei Verbrennung: Abgasanlage, Verbrennungsluft, Schornsteinfeger eingebunden'],
+['d1-9','Heizraum nach Feuerungsverordnung geprüft (Aufstellraum, ab 100 kW Heizraum)'],
+['d1-10','Strangschema erstellt'],
+['d1-11','Heizzentrale/Verteiler in 3D: Erzeuger, Speicher, Verteiler, Pumpen','','L']]},
+{id:'D2',t:'D2 Heizkörper',g:'hz',i:[
+['d2-1','Raum-Nr. und Bezeichnung passen zum Raum'],
+['d2-2','Hersteller, Modell, Typ statt Platzhalter','stand auf X','L'],
+['d2-3','Bauhöhe, Bautiefe, Baulänge'],
+['d2-4','Leistung deckt die Raumheizlast bei echten Systemtemperaturen (Rechner im Tab Kennwerte)','500 W, 42,9 kg/h'],
+['d2-5','Montage: Wandabstand und Bodenabstand','üblich 100–150 mm Bodenabstand, nicht 800 mm'],
+['d2-6','Anbindung gewählt (Boden, Wand, Seite, Ventil-HK)'],
+['d2-7','Rohrsystem und Anschluss-Set gewählt','','L'],
+['d2-8','Zeichnen, Anschluss zuweisen (links VL, rechts RL), Beschriften','','L']]},
+{id:'D3',t:'D3 Fußbodenheizung',g:'hz',i:[
+['d3-1','Verteiler: Nr., Bezeichnung, Leistung = Summe der Heizkreise','02 OG, 9000 W'],
+['d3-2','Heizkreise und Wasservolumen','10 Kreise, 35 l'],
+['d3-3','Massenstrom passt zu Leistung und Spreizung','9000 ÷ (1,163 × 7) ≈ 1105 kg/h'],
+['d3-4','Verlegeabstand, max. Kreislänge, Oberflächentemperatur (DIN EN 1264)'],
+['d3-5','Randzonen und Bäder berücksichtigt, Zusatzheizkörper wo nötig'],
+['d3-6','Druckverlust realistisch, nicht nur Vorgabewert'],
+['d3-7','Einzelraumregelung vorgesehen (GEG)']]},
+{id:'D4',t:'D4 Heizungs-Rohrnetz und Abgleich',g:'hz',i:[
+['d4-1','Medium gewählt, nicht „<ohne>“','','L'],
+['d4-2','Rohrsystem und Dämmung nach GEG gewählt'],
+['d4-3','Rohrnetz berechnet, Fließgeschwindigkeit und Druckgefälle eingehalten'],
+['d4-4','Hydraulischer Abgleich gerechnet, Ventileinstellwerte ausgegeben (für BEG: Verfahren B)'],
+['d4-5','Pumpe nach Förderhöhe und Volumenstrom ausgewählt'],
+['d4-6','Entlüftung, Entleerung, Absperrungen an Hochpunkten und Strängen']]},
+{id:'D5',t:'D5 Trinkwasser',g:'tw',i:[
+['d5-1','Versorgungsdruck beim Wasserversorger erfragt'],
+['d5-2','Schema bzw. Strangschema erstellt'],
+['d5-3','Sanitärobjekte platziert','je WE: WC, WT, Dusche/Wanne, Küche, WM'],
+['d5-4','Hausanschluss, Wasserzähler, Filter, Druckminderer gesetzt'],
+['d5-5','Sicherungsarmaturen nach DIN EN 1717 (z. B. Systemtrenner Heizungsfüllung)'],
+['d5-6','Trinkwarmwasser-Erzeuger und Zirkulation festgelegt','Speicher 60 °C, Zirkulation 55 °C'],
+['d5-7','Netz berechnet und dimensioniert nach DIN 1988-300'],
+['d5-8','Zirkulation berechnet, Strangregulierventile eingestellt'],
+['d5-9','Großanlage ja/nein (über 400 l Speicher oder über 3 l Leitungsinhalt), Legionellenprüfung nach TrinkwV klären'],
+['d5-10','Hygiene: Stagnation, Spülung, Leitungsinhalt (VDI 6023)'],
+['d5-11','Kaltwasser vor Erwärmung geschützt (max. 25 °C, Abstand, Dämmung)'],
+['d5-12','Dämmung warmgehender Leitungen nach GEG']]},
+{id:'D6',t:'D6 Abwasser und Regenwasser',g:'aw',i:[
+['d6-1','Entwässerungsgegenstände mit Anschlusswerten (DU) gesetzt'],
+['d6-2','Fall-, Sammel- und Grundleitungen geführt, Gefälle eingehalten'],
+['d6-3','Lüftung der Fallleitungen (Hauptlüftung über Dach)'],
+['d6-4','Bemessung nach DIN EN 12056 / DIN 1986-100'],
+['d6-5','Rückstauebene und Rückstauschutz geklärt, ggf. Hebeanlage','Bodenablauf KG unter Rückstauebene'],
+['d6-6','Regenentwässerung inkl. Notentwässerung bemessen'],
+['d6-7','Abscheider bei Gewerbe geprüft (Fett, Leichtflüssigkeit)'],
+['d6-8','Entwässerungsantrag bei der Kommune gestellt bzw. abgestimmt']]},
+{id:'D7',t:'D7 Lüftung',g:'lu',i:[
+['d7-1','Lüftungskonzept nach DIN 1946-6, Feuchteschutz nutzerunabhängig sichergestellt'],
+['d7-2','Volumenströme raumweise: Zuluft Wohnen/Schlafen, Abluft Bad, WC, Küche'],
+['d7-3','Luftdurchlässe ausgewählt und platziert'],
+['d7-4','Lüftungsgerät ausgewählt und konfiguriert','ein Gerät mit WRG je Wohnung'],
+['d7-5','Außen- und Fortluft mit Abstand geführt (kein Kurzschluss)'],
+['d7-6','Kanalnetz berechnet, Druckverluste und Abgleich geprüft'],
+['d7-7','Schall berechnet, Schalldämpfer gesetzt'],
+['d7-8','Brandschutz an Durchführungen laut Brandschutzkonzept und Lüftungsanlagen-Richtlinie'],
+['d7-9','Feuerstätten im Gebäude? Dann Sicherheitseinrichtung (z. B. Unterdruckwächter)'],
+['d7-10','Kondensatablauf am Gerät, Filter und Hygiene (VDI 6022)']]},
+{id:'D8',t:'D8 Kälte und Kühlung',g:'ka',i:[
+['d8-1','Kühllast raumweise nach VDI 2078 berechnet'],
+['d8-2','Innere Lasten abgefragt: Personen, Geräte, Beleuchtung, Betriebszeiten'],
+['d8-3','Sommerlicher Wärmeschutz (DIN 4108-2) und Sonnenschutz mit dem Architekten abgestimmt'],
+['d8-4','Raumsollwerte festgelegt (Temperatur, ggf. Feuchte)','26 °C'],
+['d8-5','System gewählt: Split/VRF, Kaltwasser, reversible Wärmepumpe, Flächenkühlung, freie Kühlung'],
+['d8-6','Systemtemperaturen festgelegt, Taupunkt beachtet (Taupunktwächter bei Flächenkühlung)','Kaltwasser 6/12 °C, Flächenkühlung 16/19 °C'],
+['d8-7','Kältemittel gewählt, F-Gase-Verordnung beachtet: Füllmenge, Dichtheitskontrollen, Verbote (prüfen)'],
+['d8-8','Außengerät/Rückkühler: Aufstellort, Schall, Statik, Wartungszugang'],
+['d8-9','Kondensatableitung mit Gefälle, Geruchsverschluss, ggf. Pumpe'],
+['d8-10','Kälteleitungen diffusionsdicht gedämmt'],
+['d8-11','Kaltwassernetz berechnet, Pufferspeicher, Ausdehnung, Frostschutz'],
+['d8-12','Regelung: kein gleichzeitiges Heizen und Kühlen, Schnittstelle GLT'],
+['d8-13','Elektroanschluss Kälte an Elektroplanung gemeldet'],
+['d8-14','Inbetriebnahme durch zertifizierten Kälte-Fachbetrieb']]},
+{id:'D9',t:'D9 Elektro: Anschluss und Versorgung',g:'el',i:[
+['d9-1','TAB des Netzbetreibers und VDE-AR-N 4100 besorgt'],
+['d9-2','Leistungsbedarf ermittelt (Gleichzeitigkeit nach DIN 18015-1)'],
+['d9-3','Hausanschlussraum bzw. -wand nach DIN 18012 geplant'],
+['d9-4','Zählerplatz: Anzahl Zähler (Wohnungen, Allgemein, Wärmepumpe, Wallbox)'],
+['d9-5','Wärmepumpe und Wallbox als steuerbare Verbrauchseinrichtung (§ 14a EnWG, über 4,2 kW) angemeldet, Steuereinrichtung vorgesehen'],
+['d9-6','Wallbox angemeldet (über 12 kVA zustimmungspflichtig), Leitungsinfrastruktur nach GEIG'],
+['d9-7','PV: Leistung, Wechselrichter, Speicher, Anmeldung Netzbetreiber und Marktstammdatenregister'],
+['d9-8','Fundament- bzw. Ringerder nach DIN 18014, Schutzpotentialausgleich inkl. Rohrleitungen'],
+['d9-9','Blitzschutzbedarf geprüft (DIN EN 62305), Überspannungsschutz nach DIN VDE 0100-443/-534']]},
+{id:'D10',t:'D10 Elektro: Installation und Schnittstellen',g:'el',i:[
+['d10-1','Ausstattungsumfang mit Bauherr festgelegt (DIN 18015-2, RAL-RG 678)'],
+['d10-2','Unterverteilungen und Stromkreise aufgeteilt (Herd, Geschirrspüler, WM, Trockner je eigener Kreis)'],
+['d10-3','RCD 30 mA, AFDD wo nach DIN VDE 0100-420 gefordert (prüfen)'],
+['d10-4','Leitungen bemessen: Strombelastbarkeit (DIN VDE 0298-4), Spannungsfall, Abschaltbedingungen'],
+['d10-5','Rauchwarnmelder nach Landesbauordnung und DIN 14676'],
+['d10-6','Telekommunikation, Glasfaser, Netzwerk geplant'],
+['d10-7','Bei Sonderbau: Sicherheitsbeleuchtung, Brandmeldeanlage'],
+['d10-8','Leistungsliste TGA an Elektro: alle Verbraucher mit Leistung, Spannung, Absicherung (WP, Heizstab, Pumpen, Lüftung, Kälte, Hebeanlage)'],
+['d10-9','MSR-Schnittstellen: Freigaben, Störmeldungen, Stellantriebe 230/24 V, Raumregler'],
+['d10-10','Leitungsanlagen-Richtlinie: Durchführungen, Funktionserhalt'],
+['d10-11','Erstprüfung nach DIN VDE 0100-600 eingeplant']]},
+{id:'E1',t:'E1 Koordination',g:'allg',i:[
+['e1-1','Kollisionsprüfung aller Gewerke in 3D'],
+['e1-2','Kollisionen mit Architektur und Tragwerk gelöst'],
+['e1-3','Schlitz- und Durchbruchplanung an Architekt und Statiker übergeben'],
+['e1-4','Abstimmung Elektro: Anschlüsse für Wärmepumpe, Pumpen, Lüftung, Kälte'],
+['e1-5','Architekturänderungen übernommen: Struktur aktualisieren statt neu anlegen']]},
+{id:'E2',t:'E2 Beschriftung und Pläne',g:'allg',i:[
+['e2-1','Modell beschriftet: Dimensionen, Volumenströme, Raumnummern, Heizlasten'],
+['e2-2','Grundrisse je Gewerk und Geschoss'],
+['e2-3','Strangschemata je Gewerk'],
+['e2-4','Plankopf ausgefüllt: Projekt, Plannummer, Index, Datum, Maßstab, Bearbeiter'],
+['e2-5','Pläne im Vier-Augen-Prinzip geprüft']]},
+{id:'E3',t:'E3 Mengen und Ausschreibung',g:'allg',i:[
+['e3-1','Stückliste bzw. Massenauszug je Gewerk'],
+['e3-2','Mengen stichprobenartig mit dem Plan verglichen'],
+['e3-3','Export für Ausschreibung (GAEB, Excel)'],
+['e3-4','Berechnungsprotokolle als PDF abgelegt']]},
+{id:'E4',t:'E4 Inbetriebnahme und Übergabe',g:'allg',i:[
+['e4-1','Druck- und Dichtheitsprüfungen protokolliert'],
+['e4-2','Trinkwasser gespült, Spülprotokoll'],
+['e4-3','Hydraulischer Abgleich bestätigt (Formular für Förderung)'],
+['e4-4','Inbetriebnahmeprotokolle je Anlage'],
+['e4-5','Einweisung des Betreibers, Revisionsunterlagen, Wartungshinweise']]},
+{id:'E5',t:'E5 Abschluss',g:'allg',i:[
+['e5-1','Alle Dateien gespeichert und gesichert'],
+['e5-2','Planliste aktuell, Pläne mit richtigem Index versendet'],
+['e5-3','Offene Punkte und Annahmen schriftlich an Projektleitung bzw. Bauherrn'],
+['e5-4','Diese Checkliste vollständig abgehakt']]}
+];
+
+/* Projektdaten: [key,label,type,opts] gruppiert */
+const FIELDS=[
+{t:'Projekt',g:'allg',f:[['name','Projektname'],['nr','Projekt-Nr.'],['bearb','Bearbeiter'],['bauherr','Bauherr'],['architekt','Architekt'],['adresse','Adresse mit PLZ'],['ag','Anlagengruppen (HOAI)','text','z. B. 1, 2, 3, 8'],['lph','Leistungsphasen','text','z. B. 1–7'],['termin','Nächster Abgabetermin','date'],['status','Status','select',['','LPH 1','LPH 2','LPH 3','LPH 4','LPH 5','LPH 6','LPH 7','LPH 8','Ruht','Abgeschlossen']]]},
+{t:'Gebäude',g:'allg',f:[['typ','Gebäudetyp','select',['','Einfamilienhaus','Zweifamilienhaus','Mehrfamilienhaus','Büro/Verwaltung','Gewerbe','Schule/Kita','Sonstiges Nichtwohngebäude']],['art','Neubau oder Bestand','select',['','Neubau','Bestand','Sanierung']],['baujahr','Baujahr'],['geschosse','Geschosse','text','z. B. KG + EG + 3 OG + STG'],['we','Wohn-/Nutzungseinheiten'],['flaeche','Beheizte Fläche m²','number'],['volumen','Beheiztes Volumen m³','number'],['standard','Effizienz-Standard / Förderung','text','z. B. EH 55, BEG']]},
+{t:'Klima und Heizlast',g:'hz',f:[['ort','Ort für Klimadaten'],['te','Norm-Außentemperatur °C','number'],['tm','Jahresmitteltemperatur °C','number'],['nn','Höhe über NN m','number'],['q50','q50 bzw. n50'],['dub','Wärmebrückenzuschlag W/(m²K)','number'],['gw_tiefe','Grundwassertiefe m','number'],['hl','Heizlast gesamt kW','number'],['hl_eb','Heizlast Energieberater kW','number']]},
+{t:'Heizung',g:'hz',f:[['erz','Wärmeerzeuger','text','z. B. Luft-Wasser-WP'],['erz_kw','Erzeugerleistung kW','number'],['ueb','Wärmeübergabe','text','FBH, Heizkörper …'],['systemp','Systemtemperaturen','text','z. B. 35/28 °C'],['puffer','Pufferspeicher l','number']]},
+{t:'Trinkwasser',g:'tw',f:[['tw_druck','Versorgungsdruck bar','number'],['tww','Trinkwarmwasser','text','zentral, dezentral, Frischwasserstation'],['tww_sp','Speicher l / Temperatur'],['zirk','Zirkulation','text','z. B. 55 °C']]},
+{t:'Abwasser',g:'aw',f:[['aw_sys','System','text','Misch- oder Trennsystem'],['rueck','Rückstauebene','text','z. B. OK Straße'],['regen','Regenwasser','text','Versickerung, Zisterne, Kanal']]},
+{t:'Lüftung',g:'lu',f:[['lu_kon','Lüftungskonzept','text','zentral, dezentral, Abluft'],['wrg','WRG-Wirkungsgrad %','number'],['lu_vol','Volumenstrom m³/h','number']]},
+{t:'Kälte',g:'ka',f:[['ka_sys','Kältesystem','text','Split, VRF, Kaltwasser, WP reversibel'],['kl','Kühllast kW','number'],['ka_temp','Systemtemperaturen','text','z. B. 16/19 °C'],['km','Kältemittel','text','z. B. R290, R32']]},
+{t:'Elektro',g:'el',f:[['el_p','Leistungsbedarf kW','number'],['nb','Netzbetreiber'],['zaehler','Zähleranzahl','number'],['pv','PV kWp','number'],['wb','Wallboxen','text','Anzahl und kW'],['elpl','Elektroplaner']]}
+];
+
+/* Kennwerte: [Bezeichnung, Wert, Quelle/Hinweis] */
+const KV=[
+{t:'Heizung',g:'hz',r:[
+['Massenstrom','ṁ [kg/h] = Q̇ [W] ÷ (1,163 × ΔT [K])','1,163 Wh/(kg·K) = spez. Wärme Wasser'],
+['Heizkörper-Normleistung','bei 75/65/20 °C (ΔT ln ≈ 49,8 K), Exponent n ≈ 1,3','DIN EN 442, Herstellerwert nutzen'],
+['Norm-Innentemperatur','Wohnen, Schlafen, Küche, WC 20 °C · Bad 24 °C','DIN/TS 12831-1, Nebenräume prüfen'],
+['FBH Oberflächentemperatur max.','Aufenthaltszone 29 °C · Bad 33 °C · Randzone 35 °C','DIN EN 1264'],
+['FBH Verlegeabstand','10 / 15 / 20 cm, Kreislänge laut Hersteller (oft ≤ 100–120 m)','Richtwert'],
+['Spreizung','FBH 5–8 K · Heizkörper bei WP 7–10 K','Richtwert'],
+['Fließgeschwindigkeit Heizung','Anbindungen ≈ 0,3–0,5 m/s · Verteilung ≈ 0,5–1,0 m/s','Richtwert, Geräusche beachten'],
+['Druckgefälle Rohrnetz','R ≈ 100–200 Pa/m','Richtwert für Auslegung'],
+['Füllwasser','nach VDI 2035 (Härte, Leitfähigkeit, pH)','Anlagenvolumen bestimmt Grenzwerte']]},
+{t:'Trinkwasser',g:'tw',r:[
+['Berechnungsdurchfluss V̇R','Waschtisch 0,07 · Dusche 0,15 · Wanne 0,15 · WC-Spülkasten 0,13 · Spüle 0,07 · WM 0,15 l/s','DIN 1988-300'],
+['Fließgeschwindigkeit max.','Anschluss-/Stockwerksleitungen ≤ 2,0 m/s','DIN 1988-300, Fließdauer ≤ 15 min'],
+['Temperaturen','Speicher ≥ 60 °C · Zirkulation zurück ≥ 55 °C · Kaltwasser ≤ 25 °C','DVGW W 551, VDI 6023'],
+['3-Liter-Regel','über 3 l Leitungsinhalt zwischen Erwärmer und Zapfstelle → Zirkulation oder Begleitheizung','DVGW W 551'],
+['Großanlage','Speicher über 400 l oder über 3 l in einer Leitung','TrinkwV: Legionellenuntersuchung'],
+['Stagnation','nach spätestens 72 h Nichtnutzung spülen','VDI 6023'],
+['Ruhedruck an Entnahme','max. 5 bar, sonst Druckminderer','DIN 1988-200 (prüfen)']]},
+{t:'Abwasser',g:'aw',r:[
+['Schmutzwasserabfluss','Q_ww = K × √ΣDU [l/s]','DIN EN 12056-2 / DIN 1986-100'],
+['Abflusskennzahl K','Wohnung 0,5 · Hotel, Schule 0,7 · häufige Nutzung 1,0 · Labor 1,2',''],
+['Anschlusswerte DU','WT 0,5 · Dusche 0,6 (mit Stöpsel 0,8) · Wanne 0,8 · Spüle 0,8 · GS 0,8 · WM 0,8 · WC 2,0 · BA DN100 2,0','System I, l/s'],
+['Mindestgefälle','Grund- und Sammelleitungen meist 0,5 % · unbelüftete Anschlussleitungen 1 %','DIN 1986-100 (prüfen)']]},
+{t:'Lüftung',g:'lu',r:[
+['Abluft Nennlüftung','Küche 45 · Bad 45 · WC 25 · Hausarbeitsraum 25 m³/h','DIN 1946-6'],
+['Lüftungsstufen','FL Feuchteschutz · RL reduziert · NL Nennlüftung · IL intensiv','FL nutzerunabhängig'],
+['Luftgeschwindigkeit Kanal','Wohnbereich ≈ 2–3 m/s · Hauptkanal bis ≈ 4 m/s','Richtwert, Schall'],
+['Filter','Außenluft mind. ISO ePM1 50 % (F7) bei Zentralgeräten','Richtwert (prüfen)']]},
+{t:'Kälte',g:'ka',r:[
+['Kühllastberechnung','VDI 2078','raumweise'],
+['Raumtemperatur Sommer','26 °C üblicher Sollwert','ASR A3.5 für Arbeitsstätten'],
+['Systemtemperaturen','Kaltwasser 6/12 °C · Umluftkühler 10/16 °C · Flächenkühlung 16/19 °C','Richtwert'],
+['Taupunkt','bei 26 °C und 50 % r. F. ≈ 15 °C → Vorlauf Flächenkühlung darüber','Rechner unten'],
+['Kühllast grob','Wohnen ≈ 20–40 W/m² · Büro ≈ 40–80 W/m²','nur für Vorplanung'],
+['Kältemittel','F-Gase-Verordnung (EU) 2024/573','Dichtheitskontrolle, Sachkunde']]},
+{t:'Elektro',g:'el',r:[
+['Strom 1-phasig','I = P ÷ (230 V × cos φ)',''],
+['Strom 3-phasig','I = P ÷ (√3 × 400 V × cos φ)',''],
+['Spannungsfall','nach Zähler bis Verbraucher max. 3 %','DIN 18015-1'],
+['Steuerbare Verbraucher','Wärmepumpe, Wallbox, Klima über 4,2 kW','§ 14a EnWG'],
+['Wallbox','über 4,6 kVA anmelden · über 12 kVA zustimmungspflichtig','VDE-AR-N 4100 / NAV'],
+['Leitfähigkeit Kupfer','κ ≈ 56 m/(Ω·mm²)','für Spannungsfall']]}
+];
+
+const UGEG=[['Außenwand, Decke gegen Außenluft','0,28'],['Wand gegen Erdreich, Bodenplatte, Wände/Decken zu unbeheizt','0,35'],['Dach, oberste Geschossdecke, Wände zu Abseiten','0,20'],['Fenster, Fenstertüren (Uw)','1,3'],['Dachflächenfenster, Glasdächer (Uw)','1,4'],['Außentüren, Türen gegen unbeheizt','1,8'],['Wärmebrückenzuschlag ΔU_WB','0,05']];
+const UBEST=[['bis 1918','2,2','2,1','2,1','1,6','1,6'],['1919–1948','2,2','2,1','2,1','1,6','1,6'],['1949–1957','2,2','2,1','2,1','2,3','2,3'],['1958–1968','1,4','1,3','2,1','1,0','1,2'],['1969–1978','1,0','1,3','0,60','1,0','1,2'],['1979–1983','0,80','0,60','0,60','0,80','0,80'],['1984–1994','0,60','0,40','0,30','0,60','0,60'],['1995–2001','0,50','0,30','0,30','0,60','0,60'],['ab 2002','0,40','0,20','0,20','0,50','0,50']];
+const UWAND=[
+['AW ungedämmt','Kalksandstein 24 cm','27,5','2,20'],['AW ungedämmt','Kalksandstein 30 cm','33,5','1,94'],['AW ungedämmt','Kalksandstein 36,5 cm','40','1,72'],['AW ungedämmt','Vollziegel 24 cm','27,5','1,97'],['AW ungedämmt','Vollziegel 36,5 cm','40','1,51'],['AW ungedämmt','Hochlochziegel alt 24 cm','27,5','1,34'],['AW ungedämmt','Hochlochziegel alt 30 cm','33,5','1,14'],['AW ungedämmt','Hochlochziegel alt 36,5 cm','40','0,98'],
+['AW monolithisch','Planziegel gefüllt 36,5 cm','40','0,23'],['AW monolithisch','Planziegel gefüllt 42,5 cm','46','0,18'],['AW monolithisch','Planziegel gefüllt 49 cm','52,5','0,14'],['AW monolithisch','Porenbeton 30 cm','33,5','0,28'],['AW monolithisch','Porenbeton 36,5 cm','40','0,23'],['AW monolithisch','Porenbeton 42,5 cm','46','0,20'],
+['AW mit WDVS','KS 17,5 + 12 cm WLS 035','33','0,26'],['AW mit WDVS','KS 17,5 + 14 cm','35','0,23'],['AW mit WDVS','KS 17,5 + 16 cm','37','0,20'],['AW mit WDVS','KS 17,5 + 20 cm','41','0,16'],['AW mit WDVS','KS 24 + 12 cm','38,5','0,26'],['AW mit WDVS','KS 24 + 16 cm','42,5','0,20'],
+['Stahlbeton AW','StB 20 cm ungedämmt','21,5','3,59'],['Stahlbeton AW','StB 25 cm ungedämmt','26,5','3,33'],['Stahlbeton AW','StB 30 cm ungedämmt','31,5','3,11'],['Stahlbeton AW','StB 20 + 14 cm','36,5','0,23'],['Stahlbeton AW','StB 20 + 16 cm','38,5','0,21'],['Stahlbeton AW','StB 25 + 16 cm','43,5','0,21'],['Stahlbeton AW','StB 25 + 20 cm','47,5','0,17'],
+['Kellerwand Erdreich','StB 25 cm ungedämmt','25','4,19'],['Kellerwand Erdreich','StB 25 + 10 cm Perimeter','35','0,32'],['Kellerwand Erdreich','StB 25 + 12 cm Perimeter','37','0,27'],['Kellerwand Erdreich','StB 30 + 12 cm Perimeter','42','0,27'],['Kellerwand Erdreich','StB 30 + 16 cm Perimeter','46','0,21'],
+['IW Stahlbeton','StB 15 cm','15','3,07'],['IW Stahlbeton','StB 18 cm','18','2,96'],['IW Stahlbeton','StB 20 cm','20','2,88'],['IW Stahlbeton','StB 25 cm','25','2,71'],
+['IW Mauerwerk','KS 11,5 cm verputzt','14,5','2,39'],['IW Mauerwerk','KS 17,5 cm verputzt','20,5','2,08'],['IW Mauerwerk','KS 24 cm verputzt','27','1,83'],['IW Mauerwerk','HLz 11,5 cm verputzt','14,5','1,79'],['IW Mauerwerk','HLz 17,5 cm verputzt','20,5','1,45'],['IW Mauerwerk','Porenbeton 10 cm','13','1,08'],['IW Mauerwerk','Porenbeton 11,5 cm','14,5','0,98'],['IW Mauerwerk','Porenbeton 15 cm','18','0,81'],
+['Trockenbau einfach','CW 50, 1×12,5 GK, 4 cm MW','7,5','0,74'],['Trockenbau einfach','CW 75, 1×12,5 GK, 6 cm MW','10','0,54'],['Trockenbau einfach','CW 100, 1×12,5 GK, 8 cm MW','12,5','0,42'],['Trockenbau doppelt','CW 50, 2×12,5 GK, 4 cm MW','10','0,68'],['Trockenbau doppelt','CW 75, 2×12,5 GK, 6 cm MW','12,5','0,51'],['Trockenbau doppelt','CW 100, 2×12,5 GK, 8 cm MW','15','0,41'],['Trockenbau leer','CW 75, 1×12,5 GK, ohne Dämmung','10','1,92'],
+['Bodenplatte','Estrich 6,5 + StB 25, ungedämmt','31,5','3,08'],['Bodenplatte','Estrich + 8 cm Dämmung + StB 25','39,5','0,38'],['Bodenplatte','Estrich + 10 cm Dämmung + StB 25','41,5','0,31'],['Bodenplatte','Estrich + 12 cm Dämmung + StB 25','43,5','0,27'],['Bodenplatte','Estrich + 16 cm Dämmung + StB 25','47,5','0,20'],
+['Kellerdecke','Estrich 6,5 + StB 20, ungedämmt','26,5','2,11'],['Kellerdecke','Estrich + StB 20 + 6 cm','32,5','0,46'],['Kellerdecke','Estrich + StB 20 + 10 cm','36,5','0,30'],['Kellerdecke','Estrich + StB 20 + 12 cm','38,5','0,26'],
+['Geschossdecke','Estrich + 3 cm TSD + StB 18','27,5','0,87'],['Geschossdecke','Estrich + 3 cm TSD + StB 20','29,5','0,87'],['Geschossdecke','Estrich + 3 cm TSD + StB 22','31,5','0,86'],['Geschossdecke','Estrich + 3 cm TSD + StB 24','33,5','0,85']];
+
+const EXFLOORS=[['Kellergeschoss','KG',-3070,300,0,220,2550],['Erdgeschoss','EG',3080,180,0,240,2660],['1.OG','1.og',3060,160,0,220,2680],['2.OG','2.og',3060,160,0,240,2660],['3.OG','3.og',3060,160,0,240,2660],['Staffelgeschoss','STG.',2960,180,0,200,2580]];
+
+/* ================= Zustand ================= */
+const LS='tga-leitfaden-v1', LSD='tga-leitfaden-dirty', LSV='tga-leitfaden-view';
+let P={};            // Projekte nach id
+let dirty=new Set(); // noch nicht in der Cloud
+let cur=null, view='projekte', q='', onlyOpen=false, gwFilter='', openSecs=new Set();
+let db=null, col=null, cloud='lädt', firstFresh=false, pendingRender=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y.slice(2)};
+const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:NaN};
+const fx=(n,d=0)=>isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+try{P=JSON.parse(localStorage.getItem(LS)||'{}')||{};dirty=new Set(JSON.parse(localStorage.getItem(LSD)||'[]'))}catch(e){P={}}
+try{const v=JSON.parse(localStorage.getItem(LSV)||'{}');if(v.cur)cur=v.cur;if(v.view)view=v.view}catch(e){}
+
+function newProject(name){return{id:uid(),name:name||'Neues Projekt',created:Date.now(),updated:Date.now(),gw:{hz:true,tw:true,aw:true,lu:true,ka:false,el:false},lin:true,d:{},c:{},fl:[]}}
+function norm(p){p.gw=p.gw||{};p.d=p.d||{};p.c=p.c||{};p.fl=Array.isArray(p.fl)?p.fl:[];if(p.lin===undefined)p.lin=true;return p}
+function sorted(){return Object.values(P).sort((a,b)=>(b.updated||0)-(a.updated||0))}
+
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(P));localStorage.setItem(LSD,JSON.stringify([...dirty]))}catch(e){}}
+function saveView(){try{localStorage.setItem(LSV,JSON.stringify({cur,view}))}catch(e){}}
+
+let flushT=null;const writing=new Set();
+function touch(p){p.updated=Date.now();dirty.add(p.id);saveLocal();clearTimeout(flushT);flushT=setTimeout(flush,900);setSync()}
+async function flush(){
+  if(!col)return;
+  for(const id of [...dirty]){
+    if(writing.has(id))continue;
+    const p=P[id];
+    if(!p){dirty.delete(id);continue}
+    writing.add(id);const ver=p.updated;
+    try{await col.doc(id).set(JSON.parse(JSON.stringify(p)));if(P[id]&&P[id].updated===ver)dirty.delete(id)}
+    catch(e){if(e&&e.code==='quota_exceeded')toast('Speicher voll: Projekt konnte nicht in die Cloud.');else if(e&&(e.code==='invalid_argument'||e.code==='revoked'))cloud='lokal'}
+    writing.delete(id)
+  }
+  saveLocal();setSync();
+  if(dirty.size&&col){clearTimeout(flushT);flushT=setTimeout(flush,4000)}
+}
+function setSync(){
+  const s=$('#sync');
+  if(cloud==='ok')s.textContent=dirty.size?'Speichert …':'Gespeichert';
+  else if(cloud==='lädt')s.textContent='Verbindet …';
+  else if(cloud==='alt')s.textContent='Cloud nicht erreichbar, lokal gespeichert';
+  else s.textContent='Nur auf diesem Gerät';
+}
+
+/* ================= Fortschritt ================= */
+function visSecs(p){return SECS.filter(s=>(s.g==='allg'||p.gw[s.g])&&(p.lin||!s.L))}
+function visItems(p,s){return s.i.filter(it=>p.lin||it[3]!=='L')}
+function prog(p,g){let n=0,d=0;for(const s of visSecs(p)){if(g&&s.g!==g)continue;for(const it of visItems(p,s)){n++;if(p.c[it[0]]&&p.c[it[0]].ok)d++}}return{n,d,pc:n?Math.round(d/n*100):0}}
+
+/* ================= Render ================= */
+function render(){
+  pendingRender=false;
+  if(cur&&!P[cur])cur=null;
+  if(!cur&&sorted().length)cur=sorted()[0].id;
+  if(!cur&&view!=='projekte'&&view!=='kennwerte')view='projekte';
+  renderSel();
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  const p=P[cur];
+  const m=$('#main');
+  if(view==='projekte')m.innerHTML=vProjekte();
+  else if(view==='daten')m.innerHTML=vDaten(p);
+  else if(view==='check')m.innerHTML=vCheck(p);
+  else if(view==='geschosse'){m.innerHTML=vFloors(p);calcFloors()}
+  else m.innerHTML=vKennwerte();
+  if(view==='kennwerte')runCalcs();
+  saveView();
+}
+function renderSel(){
+  const s=$('#projSel');const list=sorted();
+  s.innerHTML=list.length?list.map(p=>`<option value="${esc(p.id)}"${p.id===cur?' selected':''}>${esc(p.name||'Ohne Namen')}${p.d.nr?' · '+esc(p.d.nr):''}</option>`).join(''):'<option value="">Noch kein Projekt</option>';
+}
+
+function vProjekte(){
+  const list=sorted();
+  const head=`<div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="font-size:32px">Deine Projekte</h2><div class="row"><button class="pri" data-a="new">+ Neues Projekt</button></div></div>`;
+  const banner=cloud==='lokal'?'<div class="banner">Hier kann nur in diesem Browser gespeichert werden. Mach ab und zu ein Backup (unten).</div>':'';
+  if(!list.length)return head+banner+`<div class="card empty"><h3 style="font-size:22px;margin-bottom:8px">Leg dein erstes Projekt an</h3><p class="muted">Projektdaten eintragen, Gewerke wählen, dann Schritt für Schritt abhaken. Alles wird automatisch gespeichert.</p><button class="pri" data-a="new">+ Neues Projekt</button></div>`+backupBox();
+  return head+banner+`<div class="grid">`+list.map(p=>{const g=prog(p);const gws=Object.keys(GW).filter(k=>p.gw[k]).map(k=>GW[k]).join(' · ');
+    return `<div class="card pcard" data-open="${esc(p.id)}" data-cur="${p.id===cur}" tabindex="0" role="button" aria-label="Projekt ${esc(p.name)} öffnen">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:19px">${esc(p.name||'Ohne Namen')}</h3><span class="cnt${g.pc===100?' done':''}">${g.pc} %</span></div>
+      <div class="muted small">${esc([p.d.nr,p.d.typ,p.d.status].filter(Boolean).join(' · ')||'Noch keine Projektdaten')}</div>
+      <div class="bar"><i style="width:${g.pc}%"></i></div>
+      <div class="small muted">${g.d} von ${g.n} Schritten · ${esc(gws||'nur Allgemein')}</div>
+      ${p.d.termin?`<div class="small">Nächster Termin: <b>${esc(fmtD(p.d.termin))}</b></div>`:''}
+    </div>`}).join('')+`</div>`+backupBox();
+}
+function backupBox(){return `<div class="card" style="margin-top:20px"><h3 style="font-size:17px;margin-bottom:6px">Backup</h3><p class="small muted" style="margin-top:0">Alle Projekte als Datei sichern oder eine Sicherung wieder einspielen.</p><div class="row"><button class="ghost sm" data-a="exp">Backup speichern</button><button class="ghost sm" data-a="copyjson">Backup kopieren</button><button class="ghost sm" data-a="imp">Backup einspielen</button></div></div>`}
+
+function vDaten(p){
+  if(!p)return'';
+  const gwChips=Object.keys(GW).map(k=>`<label class="chip"><input type="checkbox" data-gw="${k}"${p.gw[k]?' checked':''}> ${GW[k]}</label>`).join('');
+  return `<h2 style="font-size:30px;margin-bottom:14px">Projektdaten</h2>
+  <fieldset><legend>Gewerke in diesem Projekt</legend><div class="chips">${gwChips}</div>
+  <label class="chip" style="margin-top:12px"><input type="checkbox" id="linTog"${p.lin?' checked':''}> LINEAR-Schritte anzeigen</label>
+  <p class="small muted" style="margin:10px 0 0">Steuert, welche Abschnitte in der Checkliste und welche Felder hier erscheinen.</p></fieldset>
+  ${FIELDS.filter(g=>g.g==='allg'||p.gw[g.g]).map(g=>`<fieldset><legend>${g.t}</legend><div class="fgrid">${g.f.map(f=>fld(p,f)).join('')}</div></fieldset>`).join('')}
+  <fieldset><legend>Notizen und offene Punkte</legend><textarea id="f-notiz" data-f="notiz" rows="5">${esc(p.d.notiz)}</textarea></fieldset>
+  <div class="row"><button class="ghost" data-a="dup">Als Vorlage kopieren</button><button class="ghost" data-a="del" style="color:var(--bad)">Projekt löschen</button></div>`;
+}
+function fld(p,[k,l,t,o]){
+  const v=k==='name'?p.name:p.d[k];const id='f-'+k;
+  if(t==='select')return `<label for="${id}">${esc(l)}<select id="${id}" data-f="${k}">${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  const ty=t==='date'?'date':t==='number'?'text" inputmode="decimal':'text';
+  return `<label for="${id}">${esc(l)}<input id="${id}" data-f="${k}" type="${ty}" value="${esc(v)}"${o&&t!=='select'?` placeholder="${esc(o)}"`:''}></label>`;
+}
+
+function vCheck(p){
+  if(!p)return'';
+  const g=prog(p);
+  const gws=['allg',...Object.keys(GW).filter(k=>p.gw[k])];
+  const bars=gws.map(k=>{const x=prog(p,k);return x.n?`<div><span>${GWALL[k]}</span><span class="bar"><i style="width:${x.pc}%"></i></span><span class="cnt" style="text-align:right">${x.d}/${x.n}</span></div>`:''}).join('');
+  const filt=`<div class="chips" style="margin-bottom:14px"><label class="chip"><input type="radio" name="gwf" value=""${gwFilter===''?' checked':''}> Alle</label>${gws.map(k=>`<label class="chip"><input type="radio" name="gwf" value="${k}"${gwFilter===k?' checked':''}> ${GWALL[k]}</label>`).join('')}</div>`;
+  const ql=q.toLowerCase();
+  const secs=visSecs(p).filter(s=>!gwFilter||s.g===gwFilter).map(s=>{
+    let items=visItems(p,s);
+    if(ql)items=items.filter(it=>(it[1]+' '+(it[2]||'')+' '+((p.c[it[0]]||{}).n||'')).toLowerCase().includes(ql)||s.t.toLowerCase().includes(ql));
+    if(onlyOpen)items=items.filter(it=>!(p.c[it[0]]&&p.c[it[0]].ok));
+    if(!items.length)return'';
+    const all=visItems(p,s);const d=all.filter(it=>p.c[it[0]]&&p.c[it[0]].ok).length;
+    const open=openSecs.has(s.id)||!!ql||onlyOpen;
+    return `<details class="sec" data-sec="${s.id}"${open?' open':''}><summary><h3>${esc(s.t)}${s.L?'<span class="tag">LINEAR</span>':''}${s.g!=='allg'?`<span class="tag">${GW[s.g]}</span>`:''}</h3><span class="cnt${d===all.length?' done':''}" data-cnt="${s.id}">${d}/${all.length}</span><span class="bar"><i data-bar="${s.id}" style="width:${all.length?d/all.length*100:0}%"></i></span></summary>${s.h?`<div class="hint">${esc(s.h)}</div>`:''}${items.map(it=>itemRow(p,it)).join('')}</details>`;
+  }).join('');
+  return `<div class="hero"><div><div class="big" id="totPc">${g.pc} %</div><div class="small muted" id="totTx">${g.d} von ${g.n} Schritten</div><div style="margin-top:6px;font-weight:600">${esc(p.name)}</div></div><div class="gw" id="gwBars">${bars}</div></div>
+  <div class="tools"><input type="search" id="q" placeholder="Schritt suchen, z. B. Brüstung" value="${esc(q)}" aria-label="Suchen"><label class="chip"><input type="checkbox" id="onlyOpen"${onlyOpen?' checked':''}> Nur offene</label></div>
+  ${filt}
+  <div class="row" style="margin-bottom:10px"><button class="ghost sm" data-a="expandall">Alle aufklappen</button><button class="ghost sm" data-a="collapseall">Alle zuklappen</button><button class="ghost sm" data-a="copytext">Als Text kopieren</button></div>
+  ${secs||'<p class="muted">Nichts gefunden.</p>'}`;
+}
+function itemRow(p,it){
+  const c=p.c[it[0]]||{};const L=it[3]==='L';
+  return `<div class="it${c.ok?' ok':''}" data-it="${it[0]}"><label class="ck"><input type="checkbox" data-ck="${it[0]}"${c.ok?' checked':''} aria-label="${esc(it[1])}"></label>
+  <div class="tx" data-tx="${it[0]}"><span>${esc(it[1])}</span>${L?'<span class="tag">LINEAR</span>':''}${it[2]?`<span class="ex">Beispiel: ${esc(it[2])}</span>`:''}<span class="st" data-st="${it[0]}">${c.ok&&c.at?'erledigt am '+esc(fmtD(c.at)):''}</span></div>
+  <button class="nb${c.n?' has':''}" data-nb="${it[0]}" aria-expanded="false">${c.n?'Notiz ●':'Notiz'}</button>
+  <div class="note" hidden data-nw="${it[0]}"><textarea id="n-${it[0]}" data-n="${it[0]}" placeholder="Notiz, Wert, Datum, Kürzel">${esc(c.n)}</textarea></div></div>`;
+}
+function updCounts(p){
+  const g=prog(p);const a=$('#totPc');if(a){a.textContent=g.pc+' %';$('#totTx').textContent=g.d+' von '+g.n+' Schritten'}
+  for(const s of visSecs(p)){const e=document.querySelector(`[data-cnt="${s.id}"]`);if(!e)continue;const all=visItems(p,s);const d=all.filter(it=>p.c[it[0]]&&p.c[it[0]].ok).length;e.textContent=d+'/'+all.length;e.classList.toggle('done',d===all.length);document.querySelector(`[data-bar="${s.id}"]`).style.width=(d/all.length*100)+'%'}
+  const gb=$('#gwBars');if(gb){const gws=['allg',...Object.keys(GW).filter(k=>p.gw[k])];gb.innerHTML=gws.map(k=>{const x=prog(p,k);return x.n?`<div><span>${GWALL[k]}</span><span class="bar"><i style="width:${x.pc}%"></i></span><span class="cnt" style="text-align:right">${x.d}/${x.n}</span></div>`:''}).join('')}
+}
+
+/* ----- Geschosse ----- */
+function vFloors(p){
+  if(!p)return'';
+  const rows=p.fl.length?p.fl:[];
+  return `<h2 style="font-size:30px;margin-bottom:6px">Geschoss-Rechner</h2>
+  <p class="muted" style="margin-top:0">Von unten nach oben eintragen, Untergeschosse mit negativer Geschosshöhe. Lichte Höhe = Geschosshöhe − Bodenaufbau − Abhangdecke − Deckendicke. Gelb: Deckendicke anders als im Geschoss darunter. Rot: weicht von der lichten Höhe im Schnitt ab.</p>
+  <div class="fgrid" style="margin-bottom:12px"><label>Höhe EG über 0 (mm)<input id="fl-eg0" inputmode="decimal" value="${esc(p.d.eg0??'0')}" data-f="eg0"></label><label>Höhe Erdreich über 0 (mm)<input id="fl-erd" inputmode="decimal" value="${esc(p.d.erd0??'')}" data-f="erd0"></label></div>
+  <div class="scroll"><table class="ftab"><thead><tr><th>Geschoss</th><th>Kürzel</th><th class="num">Gesch.-höhe</th><th class="num">Boden</th><th class="num">Abh.</th><th class="num">Decke</th><th class="num">lichte H.</th><th class="num">laut Schnitt</th><th class="num">OKFF</th><th></th></tr></thead>
+  <tbody id="flBody">${rows.map((r,i)=>`<tr data-r="${i}">${['n','k','h','b','a','d'].map(k=>`<td><input id="fl-${i}-${k}" data-fl="${i}" data-k="${k}" value="${esc(r[k])}"${k==='n'?' style="min-width:9em"':k==='k'?' style="min-width:5em"':' inputmode="decimal"'} aria-label="${k}"></td>`).join('')}<td class="calc num" data-lh="${i}"></td><td><input id="fl-${i}-s" data-fl="${i}" data-k="s" value="${esc(r.s)}" inputmode="decimal" aria-label="laut Schnitt"></td><td class="calc num" data-ok="${i}"></td><td><button class="ghost sm" data-delfl="${i}" aria-label="Zeile löschen">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="row" style="margin:12px 0"><button class="pri sm" data-a="addfl">+ Geschoss</button>${rows.length?'':'<button class="ghost sm" data-a="exfl">Beispiel laden</button>'}</div>
+  <div class="card" id="flSum"></div>`;
+}
+function calcFloors(){
+  const p=P[cur];if(!p)return;const r=p.fl;
+  const eg0=num(p.d.eg0)||0;
+  const ok=new Array(r.length);
+  // Untergeschosse: von der obersten negativen Zeile nach unten
+  let firstPos=r.findIndex(x=>num(x.h)>0);if(firstPos<0)firstPos=r.length;
+  let z=eg0;for(let i=firstPos-1;i>=0;i--){z+=num(r[i].h)||0;ok[i]=z}
+  z=eg0;for(let i=firstPos;i<r.length;i++){ok[i]=z;z+=num(r[i].h)||0}
+  let sum=0;
+  r.forEach((x,i)=>{
+    const h=num(x.h),lh=Math.abs(h)-(num(x.b)||0)-(num(x.a)||0)-(num(x.d)||0);
+    if(i>=firstPos&&isFinite(h))sum+=h;
+    const c=document.querySelector(`[data-lh="${i}"]`);if(!c)return;
+    c.textContent=isFinite(h)?fx(lh)+' mm':'–';
+    const s=num(x.s);c.classList.toggle('bad',isFinite(s)&&isFinite(lh)&&Math.abs(s-lh)>0.5);
+    document.querySelector(`[data-ok="${i}"]`).textContent=isFinite(ok[i])?fx(ok[i]/1000,3)+' m':'–';
+    const dc=document.getElementById(`fl-${i}-d`).parentElement;dc.classList.toggle('diff',i>0&&num(r[i-1].d)!==num(x.d)&&isFinite(num(x.d)));
+  });
+  const basement=r.slice(0,firstPos).reduce((a,x)=>a+Math.abs(num(x.h)||0),0);
+  const fs=$('#flSum');if(fs)fs.innerHTML=r.length?`<div class="row" style="gap:28px"><div><div class="small muted">Summe Geschosshöhen ab EG = Gebäudehöhe</div><div class="big" style="font-size:30px">${fx(sum)} mm</div><div class="small">${fx(sum/1000,2)} m</div></div><div><div class="small muted">Tiefe Untergeschosse</div><div class="big" style="font-size:30px">${fx(basement)} mm</div><div class="small">≈ Tiefe Bodenplatte ${fx(basement/1000,2)} m</div></div></div>`:'<span class="muted">Noch keine Geschosse eingetragen.</span>';
+}
+
+/* ----- Kennwerte ----- */
+function vKennwerte(){
+  const p=P[cur];
+  const calcs=`<div class="calcs">
+  <div class="card"><h3 style="font-size:17px">Massenstrom Heizung</h3><div class="two"><label>Leistung W<input id="c1q" inputmode="decimal" value="9000"></label><label>Spreizung K<input id="c1t" inputmode="decimal" value="7"></label></div><div class="res" id="c1r"></div></div>
+  <div class="card"><h3 style="font-size:17px">Heizkörperleistung umrechnen</h3><div class="two"><label>Normleistung 75/65/20 W<input id="c2n" inputmode="decimal" value="1000"></label><label>Exponent n<input id="c2x" inputmode="decimal" value="1,3"></label><label>Vorlauf °C<input id="c2v" inputmode="decimal" value="55"></label><label>Rücklauf °C<input id="c2r" inputmode="decimal" value="45"></label><label>Raum °C<input id="c2i" inputmode="decimal" value="20"></label></div><div class="res" id="c2o"></div></div>
+  <div class="card"><h3 style="font-size:17px">Schmutzwasserabfluss</h3><div class="two"><label>Summe DU l/s<input id="c3d" inputmode="decimal" value="12"></label><label>K<select id="c3k"><option>0,5</option><option>0,7</option><option>1,0</option><option>1,2</option></select></label></div><div class="res" id="c3o"></div></div>
+  <div class="card"><h3 style="font-size:17px">Taupunkt</h3><div class="two"><label>Raum °C<input id="c4t" inputmode="decimal" value="26"></label><label>rel. Feuchte %<input id="c4f" inputmode="decimal" value="50"></label></div><div class="res" id="c4o"></div></div>
+  <div class="card"><h3 style="font-size:17px">Strom und Spannungsfall</h3><div class="two"><label>Leistung kW<input id="c5p" inputmode="decimal" value="11"></label><label>Netz<select id="c5n"><option value="3">3~ 400 V</option><option value="1">1~ 230 V</option></select></label><label>cos φ<input id="c5c" inputmode="decimal" value="1"></label><label>Länge m<input id="c5l" inputmode="decimal" value="25"></label><label>Querschnitt mm²<input id="c5a" inputmode="decimal" value="4"></label></div><div class="res" id="c5o"></div></div>
+  </div>`;
+  const tabs=KV.map(g=>`<h3 style="font-size:20px;margin:18px 0 8px">${g.t}</h3><table class="stack"><thead><tr><th>Größe</th><th>Wert</th><th>Quelle, Hinweis</th></tr></thead><tbody>${g.r.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</tbody></table>`).join('');
+  return `<h2 style="font-size:30px;margin-bottom:6px">Kennwerte und Rechner</h2><p class="muted" style="margin-top:0">Richtwerte für die schnelle Kontrolle. Verbindlich sind die aktuellen Normen, die Herstellerdaten und die Vorgaben im Büro. Mit (prüfen) markiert, was du gegen den aktuellen Normstand abgleichen solltest.</p>
+  ${calcs}<div class="kv">${tabs}
+  <h3 style="font-size:20px;margin:26px 0 8px">U-Werte Neubau: GEG-Referenzwerte (Anlage 1)</h3><table><thead><tr><th>Bauteil</th><th class="num">U W/(m²K)</th></tr></thead><tbody>${UGEG.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table>
+  <h3 style="font-size:20px;margin:26px 0 8px">U-Werte Bestand nach Baualter (unsaniert)</h3><p class="small muted">BAnz AT 04.12.2020 B1, Tab. 2. Wärmebrücken kommen extra dazu.</p><div class="scroll"><table><thead><tr><th>Baualter</th><th class="num">AW massiv</th><th class="num">Dach</th><th class="num">oberste GD</th><th class="num">Kellerdecke</th><th class="num">Boden Erdreich</th></tr></thead><tbody>${UBEST.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3 style="font-size:20px;margin:26px 0 8px">Richtwerte nach Wandart, Dicke, Böden und Decken</h3><input type="search" id="uq" placeholder="Filtern, z. B. KS 17,5 oder Trockenbau" aria-label="U-Werte filtern" style="margin-bottom:8px"><p class="small muted">Selbst gerechnet nach DIN EN ISO 6946 mit λ ähnlich DIN 4108-4. Echte Produkte weichen ab, dann Herstellerdatenblatt nehmen.</p>
+  <table class="stack" id="uTab"><thead><tr><th>Gruppe</th><th>Aufbau</th><th class="num">Dicke cm</th><th class="num">U W/(m²K)</th></tr></thead><tbody>${UWAND.map(r=>`<tr data-u="${esc((r[0]+' '+r[1]).toLowerCase())}"><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num"><b>${r[3]}</b></td></tr>`).join('')}</tbody></table></div>`;
+}
+function runCalcs(){
+  const v=id=>num(document.getElementById(id)?.value);
+  const q=v('c1q'),t=v('c1t');$('#c1r').textContent=`ṁ = ${fx(q/(1.163*t))} kg/h ≈ ${fx(q/(1.163*t)/1000*1.0,3)} m³/h`;
+  const n=v('c2n'),x=v('c2x'),tv=v('c2v'),tr=v('c2r'),ti=v('c2i');
+  const dl=(tv-tr)/Math.log((tv-ti)/(tr-ti));const phi=n*Math.pow(dl/49.83,x);
+  $('#c2o').textContent=(tv>tr&&tr>ti)?`ΔT ln = ${fx(dl,1)} K → ${fx(phi)} W (${fx(phi/n*100)} % der Normleistung)`:'Vorlauf > Rücklauf > Raum eintragen';
+  const du=v('c3d'),k=num($('#c3k').value);$('#c3o').textContent=`Q_ww = ${fx(k*Math.sqrt(du),2)} l/s`;
+  const T=v('c4t'),f=v('c4f');const al=Math.log(f/100)+17.62*T/(243.12+T);const td=243.12*al/(17.62-al);$('#c4o').textContent=f>0&&f<=100?`Taupunkt ≈ ${fx(td,1)} °C`:'Feuchte zwischen 1 und 100 %';
+  const P_=v('c5p')*1000,ph=$('#c5n').value,cs=v('c5c'),L=v('c5l'),A=v('c5a');
+  const I=ph==='3'?P_/(Math.sqrt(3)*400*cs):P_/(230*cs);
+  const du2=ph==='3'?Math.sqrt(3)*L*I*cs/(56*A*400)*100:2*L*I*cs/(56*A*230)*100;
+  $('#c5o').textContent=`I ≈ ${fx(I,1)} A · Spannungsfall ≈ ${fx(du2,2)} %${du2>3?' (über 3 %)':''}`;
+}
+
+/* ================= Dialog ================= */
+function ask(html,onOk,okLabel='OK',danger=false){
+  const d=$('#dlg'),f=$('#dlgForm');
+  f.innerHTML=html+`<div class="row" style="justify-content:flex-end;margin-top:16px"><button value="cancel" class="ghost">Abbrechen</button><button value="ok" class="pri"${danger?' style="background:var(--bad)"':''}>${okLabel}</button></div>`;
+  d.onclose=()=>{if(d.returnValue==='ok')onOk(f)};
+  d.returnValue='';d.showModal();const i=f.querySelector('input');if(i)i.focus();
+}
+
+/* ================= Aktionen ================= */
+function textOf(p){
+  let out=`TGA-Checkliste: ${p.name}${p.d.nr?' ('+p.d.nr+')':''}\n`;
+  for(const s of visSecs(p)){out+=`\n${s.t}\n`;for(const it of visItems(p,s)){const c=p.c[it[0]]||{};out+=`[${c.ok?'x':' '}] ${it[1]}${c.ok&&c.at?' – '+fmtD(c.at):''}${c.n?'\n    Notiz: '+c.n:''}\n`}}
+  return out;
+}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
+async function exportJson(){
+  const data=JSON.stringify({app:'tga-leitfaden',v:1,exported:new Date().toISOString(),projects:Object.values(P)},null,1);
+  try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:'TGA-Leitfaden-Backup-'+today()+'.json',data});toast('Backup gespeichert');return}}catch(e){}
+  copy(data,'Download nicht verfügbar, Backup in die Zwischenablage kopiert');
+}
+function importJson(text){
+  let o;try{o=JSON.parse(text)}catch(e){toast('Datei ist kein gültiges Backup');return}
+  const list=Array.isArray(o)?o:o.projects;if(!Array.isArray(list)){toast('Keine Projekte gefunden');return}
+  let n=0;for(const x of list){if(!x||typeof x!=='object'||!x.id)continue;const p=norm(JSON.parse(JSON.stringify(x)));p.id=String(p.id).replace(/[^\w\-.~:@+]/g,'').slice(0,60)||uid();if(!P[p.id]||(p.updated||0)>(P[p.id].updated||0)){P[p.id]=p;touch(p);n++}}
+  toast(n+' Projekt(e) eingespielt');render();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a],[data-open],[data-v],[data-nb],[data-tx],[data-delfl]');if(!t)return;
+  const p=P[cur];
+  if(t.dataset.v){view=t.dataset.v;if(!cur&&view!=='kennwerte')view='projekte';render();window.scrollTo(0,0);return}
+  if(t.dataset.open){cur=t.dataset.open;view='check';render();window.scrollTo(0,0);return}
+  if(t.dataset.nb){const w=document.querySelector(`[data-nw="${t.dataset.nb}"]`);w.hidden=!w.hidden;t.setAttribute('aria-expanded',!w.hidden);if(!w.hidden)w.querySelector('textarea').focus();return}
+  if(t.dataset.tx){if(e.target.closest('a'))return;const cb=document.querySelector(`[data-ck="${t.dataset.tx}"]`);cb.click();return}
+  if(t.dataset.delfl){p.fl.splice(+t.dataset.delfl,1);touch(p);render();return}
+  const a=t.dataset.a;
+  if(a==='new')ask(`<h3 style="font-size:20px;margin-bottom:10px">Neues Projekt</h3><label class="small muted" for="npName">Projektname</label><input id="npName" name="n" placeholder="z. B. MFH Bonn, Musterstraße" required>`,f=>{const p=newProject(f.n.value.trim()||'Neues Projekt');P[p.id]=p;cur=p.id;touch(p);view='daten';render()},'Anlegen');
+  if(a==='del'&&p)ask(`<h3 style="font-size:20px;margin-bottom:8px">Projekt löschen?</h3><p>„${esc(p.name)}“ mit allen Häkchen und Notizen wird gelöscht. Das lässt sich nicht rückgängig machen.</p>`,async()=>{const id=p.id;delete P[id];dirty.delete(id);saveLocal();cur=null;view='projekte';render();if(col){try{await col.doc(id).delete()}catch(e){}}toast('Projekt gelöscht')},'Löschen',true);
+  if(a==='dup'&&p){const n=newProject(p.name+' (Kopie)');n.gw={...p.gw};n.lin=p.lin;n.d=JSON.parse(JSON.stringify(p.d));n.fl=JSON.parse(JSON.stringify(p.fl));P[n.id]=n;cur=n.id;touch(n);render();toast('Kopie angelegt, Häkchen sind leer')}
+  if(a==='expandall'){visSecs(p).forEach(s=>openSecs.add(s.id));document.querySelectorAll('details.sec').forEach(d=>d.open=true)}
+  if(a==='collapseall'){openSecs.clear();document.querySelectorAll('details.sec').forEach(d=>d.open=false)}
+  if(a==='copytext'&&p)copy(textOf(p),'Checkliste als Text kopiert');
+  if(a==='exp')exportJson();
+  if(a==='copyjson')copy(JSON.stringify({app:'tga-leitfaden',v:1,projects:Object.values(P)}),'Backup kopiert');
+  if(a==='imp')$('#impFile').click();
+  if(a==='addfl'&&p){p.fl.push({n:'',k:'',h:'',b:'',a:'0',d:'',s:''});touch(p);render();const i=p.fl.length-1;document.getElementById(`fl-${i}-n`)?.focus()}
+  if(a==='exfl'&&p){p.fl=EXFLOORS.map(r=>({n:r[0],k:r[1],h:String(r[2]),b:String(r[3]),a:String(r[4]),d:String(r[5]),s:String(r[6])}));touch(p);render();toast('Beispielwerte geladen, bitte durch deine ersetzen')}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pcard')){e.preventDefault();e.target.click()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.sec')){d.open?openSecs.add(d.dataset.sec):openSecs.delete(d.dataset.sec)}},true);
+
+let ntT={};
+document.addEventListener('input',e=>{
+  const t=e.target,p=P[cur];
+  if(t.id==='q'){q=t.value;const pos=t.selectionStart;render();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}return}
+  if(t.id==='uq'){const v=t.value.toLowerCase();document.querySelectorAll('#uTab tbody tr').forEach(r=>r.hidden=!!v&&!r.dataset.u.includes(v));return}
+  if(view==='kennwerte'&&t.closest('.calcs')){runCalcs();return}
+  if(!p)return;
+  if(t.dataset.f){const k=t.dataset.f;if(k==='name'){p.name=t.value;renderSel()}else p.d[k]=t.value;touch(p);if(view==='geschosse')calcFloors();return}
+  if(t.dataset.n){const id=t.dataset.n;p.c[id]=p.c[id]||{};p.c[id].n=t.value;const b=document.querySelector(`[data-nb="${id}"]`);b.classList.toggle('has',!!t.value);b.textContent=t.value?'Notiz ●':'Notiz';touch(p);return}
+  if(t.dataset.fl!==undefined){p.fl[+t.dataset.fl][t.dataset.k]=t.value;touch(p);calcFloors();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,p=P[cur];
+  if(t.id==='projSel'){cur=t.value||null;if(view==='projekte')view='check';render();return}
+  if(t.id==='impFile'){const f=t.files[0];if(f)f.text().then(importJson);t.value='';return}
+  if(t.id==='onlyOpen'){onlyOpen=t.checked;render();return}
+  if(t.name==='gwf'){gwFilter=t.value;render();return}
+  if(view==='kennwerte'&&t.closest('.calcs')){runCalcs();return}
+  if(!p)return;
+  if(t.dataset.ck){const id=t.dataset.ck;p.c[id]=p.c[id]||{};p.c[id].ok=t.checked;p.c[id].at=t.checked?today():'';const row=t.closest('.it');row.classList.toggle('ok',t.checked);row.querySelector('[data-st]').textContent=t.checked?'erledigt am '+fmtD(today()):'';touch(p);updCounts(p);return}
+  if(t.dataset.gw){p.gw[t.dataset.gw]=t.checked;touch(p);render();return}
+  if(t.id==='linTog'){p.lin=t.checked;touch(p);render();return}
+});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(pendingRender&&!document.activeElement?.matches('input,textarea,select'))render()},50)});
+
+addEventListener('claude:export',e=>{const p=P[cur];if(!p)return;const rows=[];for(const s of visSecs(p))for(const it of visItems(p,s)){const c=p.c[it[0]]||{};rows.push({'Abschnitt':s.t,'Schritt':it[1],'Erledigt':c.ok?'ja':'nein','Datum':c.at?fmtD(c.at):'','Notiz':c.n||''})}e.detail.setRows('#main',rows)});
+
+/* ================= Cloud ================= */
+function applyRemote(snap){
+  const fresh=!snap.metadata.fromCache;
+  const ids=new Set();let changed=false;
+  for(const d of snap.docs){
+    ids.add(d.id);const r=d.data();if(!r)continue;const l=P[d.id];
+    if(!l||((r.updated||0)>(l.updated||0)&&!dirty.has(d.id))){P[d.id]=norm(JSON.parse(JSON.stringify(r)));changed=true}
+  }
+  if(fresh){
+    for(const id of Object.keys(P))if(!ids.has(id)){if(dirty.has(id))continue;if(firstFresh){delete P[id];changed=true}else{dirty.add(id)}}
+    if(!firstFresh){firstFresh=true;if(dirty.size)flush()}
+    cloud='ok';clearTimeout(loadT);
+  }
+  saveLocal();setSync();
+  if(changed){const ae=document.activeElement;if(ae&&ae.matches('input,textarea,select')&&$('#main').contains(ae))pendingRender=true;else render()}
+}
+let loadT=null;
+async function initCloud(){
+  try{
+    const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    const id=u?await u.id():null;
+    if(!d||!id){cloud='lokal';setSync();render();return}
+    db=d;col=db.collection('data/users/'+id);
+    loadT=setTimeout(()=>{if(cloud!=='ok'){cloud='alt';setSync()}},10000);
+    col.onSnapshot(applyRemote,err=>{clearTimeout(loadT);cloud=(err&&err.code==='revoked')?'lokal':'alt';col=err&&err.code==='revoked'?null:col;setSync()});
+  }catch(e){cloud='lokal';setSync()}
+}
+
+/* ================= Start ================= */
+Object.values(P).forEach(norm);
+render();setSync();
+const hot=window.claude?.hot;
+if(hot){hot.snapshot?.(()=>({cur,view,q,onlyOpen,gwFilter,open:[...openSecs]}));const st=s=>{if(s&&s.view){cur=s.cur??cur;view=s.view;q=s.q||'';onlyOpen=!!s.onlyOpen;gwFilter=s.gwFilter||'';openSecs=new Set(s.open||[]);render()}};hot.ready?hot.ready(st):st(hot.data)}
+{let tries=0;const go=()=>{if(window.claude?.use)initCloud();else if(++tries<20)setTimeout(go,250);else{cloud='lokal';setSync();if(view==='projekte')render()}};go()}
+}
+</script>
+</body>
+</html>
